@@ -46,18 +46,40 @@
             this.setupEventListeners();
             this.setupLoginListeners();
             
-            const splashShown = localStorage.getItem('shengjing_splash_shown');
-            if (!splashShown) {
-                this.currentSplashSlide = 0;
-                this.updateSplashButtons();
-                if (!this.isLoggedIn) {
-                    setTimeout(() => {
-                        this.speakSlideContent(0);
-                    }, 500);
-                }
-            } else if (!this.isLoggedIn) {
-                this.speak('声境解码，听觉认知训练系统。请登录或使用游客模式开始学习。');
+            // 检查语音合成是否可用
+            if ('speechSynthesis' in window) {
+                console.log('Speech synthesis supported');
+                
+                // 加载语音列表（有些浏览器需要延迟加载）
+                setTimeout(() => {
+                    const voices = window.speechSynthesis.getVoices();
+                    console.log('Available voices:', voices.length);
+                }, 100);
+                
+                // 尝试预加载语音
+                window.speechSynthesis.getVoices();
+            } else {
+                console.log('Speech synthesis NOT supported');
             }
+            
+            // 移动端强制启用语音（不等待用户交互）
+            this.speechEnabled = true;
+            
+            // 初始化完成后立即播报
+            setTimeout(() => {
+                const splashShown = localStorage.getItem('shengjing_splash_shown');
+                if (!splashShown) {
+                    this.currentSplashSlide = 0;
+                    this.updateSplashButtons();
+                    if (!this.isLoggedIn) {
+                        setTimeout(() => {
+                            this.speak('声境解码，听觉认知训练系统。触摸屏幕任意位置以启用语音。', true);
+                        }, 500);
+                    }
+                } else if (!this.isLoggedIn) {
+                    this.speak('声境解码，听觉认知训练系统。请登录或使用游客模式开始学习。', true);
+                }
+            }, 1000);
         },
 
         checkLoginStatus() {
@@ -732,40 +754,92 @@
         },
 
         speak(text, priority = false, onEnd = null, skipCancel = false) {
-            console.log('speak called:', text, 'priority:', priority);
-            if ('speechSynthesis' in window) {
-                if (!skipCancel) {
-                    window.speechSynthesis.cancel();
-                }
-
+            console.log('speak called:', text);
+            
+            // 检查是否支持语音合成
+            if (!('speechSynthesis' in window)) {
+                console.log('Speech synthesis not supported');
+                this.showToast('您的浏览器不支持语音功能');
+                return;
+            }
+            
+            try {
+                // 停止当前正在说的内容
+                window.speechSynthesis.cancel();
+                
+                // 创建语音对象
                 const utterance = new SpeechSynthesisUtterance(text);
                 utterance.lang = 'zh-CN';
-                utterance.rate = this.speechSpeed;
-                utterance.volume = this.volume;
+                utterance.rate = this.speechSpeed || 1;
+                utterance.volume = this.volume || 1;
                 utterance.pitch = 1;
-
-                const voices = window.speechSynthesis.getVoices();
-                const chineseVoice = voices.find(v => v.lang.includes('zh'));
-                if (chineseVoice) {
-                    utterance.voice = chineseVoice;
-                }
-
-                utterance.onend = () => {
-                    console.log('speech finished:', text);
-                    if (onEnd && typeof onEnd === 'function') {
-                        onEnd();
+                
+                // 获取可用的语音列表
+                let voices = window.speechSynthesis.getVoices();
+                
+                // 如果语音列表为空，等待加载
+                if (voices.length === 0) {
+                    voices = new Promise((resolve) => {
+                        window.speechSynthesis.onvoiceschanged = () => {
+                            resolve(window.speechSynthesis.getVoices());
+                        };
+                        // 设置超时
+                        setTimeout(() => resolve([]), 1000);
+                    });
+                    if (voices instanceof Promise) {
+                        voices.then((loadedVoices) => {
+                            this.selectAndSpeak(text, loadedVoices, onEnd);
+                        });
+                        return;
                     }
-                };
-
-                utterance.onerror = (e) => {
-                    console.log('speech error:', e);
-                };
-
-                console.log('speaking:', text);
-                window.speechSynthesis.speak(utterance);
-            } else {
-                console.log('speechSynthesis not supported');
+                }
+                
+                this.selectAndSpeak(text, voices, onEnd);
+            } catch (e) {
+                console.error('Speech error:', e);
             }
+        },
+        
+        selectAndSpeak(text, voices, onEnd) {
+            // 优先选择中文语音
+            let selectedVoice = null;
+            
+            if (Array.isArray(voices)) {
+                // 尝试找中文语音
+                selectedVoice = voices.find(v => v.lang.includes('zh'));
+                // 如果没有中文，尝试任何中文相关的
+                if (!selectedVoice) {
+                    selectedVoice = voices.find(v => v.lang.includes('CN') || v.lang.includes('TW'));
+                }
+                // 如果还是没有，用第一个语音
+                if (!selectedVoice && voices.length > 0) {
+                    selectedVoice = voices[0];
+                }
+            }
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'zh-CN';
+            utterance.rate = this.speechSpeed || 1;
+            utterance.volume = this.volume || 1;
+            utterance.pitch = 1;
+            
+            if (selectedVoice) {
+                utterance.voice = selectedVoice;
+            }
+            
+            utterance.onend = () => {
+                console.log('Speech finished:', text);
+                if (onEnd && typeof onEnd === 'function') {
+                    onEnd();
+                }
+            };
+            
+            utterance.onerror = (e) => {
+                console.error('Speech error:', e);
+            };
+            
+            // 确保在移动端触发
+            window.speechSynthesis.speak(utterance);
         },
 
         stopSpeaking() {
