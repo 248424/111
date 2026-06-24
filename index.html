@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1a1a2e">
+    <meta name="description" content="声境解码 - 听觉认知训练系统">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>声境解码</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app" role="application" aria-label="声境解码应用主界面">
+        <nav id="main-nav" role="navigation" aria-label="主导航" tabindex="0">
+            <div id="nav-indicator" aria-hidden="true"></div>
+        </nav>
+
+        <main id="main-content" role="main">
+            <section id="splash-page" class="page active" role="region" aria-label="引导页">
+                <div class="splash-container">
+                    <div class="splash-slider" id="splash-slider">
+                        <div class="splash-slide active" data-slide="0">
+                            <div class="splash-art">
+                                <div class="app-icon-wrapper">
+                                    <span class="app-icon">👂</span>
+                                </div>
+                                <div class="app-name">声境解码</div>
+                            </div>
+                            <h2 class="slide-title">欢迎</h2>
+                            <p class="slide-desc">专为听觉认知训练而设计</p>
+                        </div>
+
+                        <div class="splash-slide" data-slide="1">
+                            <div class="splash-art">
+                                <span class="feature-icon-large">🚦</span>
+                            </div>
+                            <h2 class="slide-title">交通声音识别</h2>
+                            <p class="slide-desc">学习识别各种交通信号声音<br>安全过马路，安全出行</p>
+                        </div>
+
+                        <div class="splash-slide" data-slide="2">
+                            <div class="splash-art">
+                                <span class="feature-icon-large">🎮</span>
+                            </div>
+                            <h2 class="slide-title">游戏化训练</h2>
+                            <p class="slide-desc">通过有趣的互动游戏<br>提升听觉感知能力</p>
+                        </div>
+                    </div>
+
+                    <div class="splash-dots">
+                        <span class="dot active" data-dot="0"></span>
+                        <span class="dot" data-dot="1"></span>
+                        <span class="dot" data-dot="2"></span>
+                    </div>
+
+                    <div class="splash-actions">
+                        <button id="start-btn" class="action-btn start-btn" aria-label="开始体验" style="display: none;">
+                            开始体验
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="login-page" class="page" role="region" aria-label="登录页面">
+                <div class="login-container">
+                    <h1 class="login-title">声境解码</h1>
+                    <p class="login-subtitle">听觉认知训练系统</p>
+                    
+                    <div class="login-form">
+                        <div class="input-group">
+                            <label for="username-input" class="input-label">用户名</label>
+                            <input type="text" id="username-input" class="input-field" placeholder="请输入用户名" aria-label="用户名输入框" autocomplete="username">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="password-input" class="input-label">密码</label>
+                            <input type="password" id="password-input" class="input-field" placeholder="请输入密码" aria-label="密码输入框" autocomplete="current-password">
+                            <button id="toggle-password" class="toggle-password-btn" aria-label="显示/隐藏密码">👁️</button>
+                        </div>
+                        
+                        <button id="login-btn" class="action-btn login-btn" aria-label="登录按钮">
+                            登录
+                        </button>
+                        
+                        <div class="login-options">
+                            <button id="guest-login-btn" class="link-btn" aria-label="游客登录">
+                                游客登录
+                            </button>
+                            <button id="register-btn" class="link-btn" aria-label="注册新账号">
+                                注册账号
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="home-page" class="page" role="region" aria-label="首页">
+                <header class="page-header">
+                    <button id="logout-btn" class="logout-btn" aria-label="退出登录">退出</button>
+                </header>
+                <h1 class="page-title">声境解码</h1>
+                <p class="page-subtitle">听觉认知训练系统</p>
+                <div class="menu-list" role="list">
+                    <button class="menu-item" data-target="traffic-module" role="listitem" aria-label="交通声音解码模块">
+                        <span class="menu-icon">🚦</span>
+                        <span class="menu-text">交通声音解码</span>
+                    </button>
+                    <button class="menu-item" data-target="home-module" role="listitem" aria-label="室内家电提示音模块">
+                        <span class="menu-icon">🏠</span>
+                        <span class="menu-text">室内家电提示音</span>
+                    </button>
+                    <button class="menu-item" data-target="public-module" role="listitem" aria-label="公共场景声音模块">
+                        <span class="menu-icon">🏙️</span>
+                        <span class="menu-text">公共场景声音</span>
+                    </button>
+                    <button class="menu-item" data-target="training-mode" role="listitem" aria-label="游戏化训练模式">
+                        <span class="menu-icon">🎮</span>
+                        <span class="menu-text">游戏化训练</span>
+                    </button>
+                    <button class="menu-item" data-target="progress-page" role="listitem" aria-label="我的成长数据">
+                        <span class="menu-icon">📊</span>
+                        <span class="menu-text">我的成长</span>
+                    </button>
+                    <button class="menu-item" data-target="settings-page" role="listitem" aria-label="设置中心">
+                        <span class="menu-icon">⚙️</span>
+                        <span class="menu-text">设置中心</span>
+                    </button>
+                    <button class="menu-item" data-target="profile-page" role="listitem" aria-label="个人中心">
+                        <span class="menu-icon">👤</span>
+                        <span class="menu-text">个人中心</span>
+                    </button>
+                </div>
+            </section>
+
+            <section id="traffic-module" class="page" role="region" aria-label="交通声音解码模块">
+                <header class="page-header">
+                    <button class="back-btn" aria-label="返回上一页">←</button>
+                    <h1>交通声音解码</h1>
+                </header>
+                <div class="module-content">
+                    <div class="sound-category">
+                        <h2>红绿灯声音模型</h2>
+                        <div class="sound-list" role="list">
+                            <button class="sound-item" data-sound="green-light" aria-label="绿灯快滴训练">
+                                <span class="sound-icon">🟢</span>
+                                <div class="sound-info">
+                                    <span class="sound-title">绿灯快滴</span>
+                                    <span class="sound-desc">急促滴答声，请快速通过</span>
+                                </div>
+                            </button>
+                            <button class="sound-item" data-sound="red-light" aria-label="红灯慢滴训练">
+                                <span class="sound-icon">🔴</span>
+                                <div class="sound-info">
+                                    <span class="sound-title">红灯慢滴</span>
+                                    <span class="sound-desc">缓慢滴答声，请等待</span>
+                                </div>
+                            </button>
+                            <button class="sound-item" data-sound="light-change" aria-label="变化预警训练">
+                                <span class="sound-icon">⚡</span>
+                                <div class="sound-info">
+                                    <span class="sound-title">变化预警</span>
+                                    <span class="sound-desc">节奏变化提醒，即将变灯</span>
+                                </div>
+                            </button>
+                            <button class="sound-item" data-sound="pedestrian-cross" aria-label="人行横道提示音">
+                                <span class="sound-icon">🚶</span>
+                                <div class="sound-info">
+                                    <span class="sound-title">人行横道提示</span>
+                                    <span class="sound-desc">行人过街专用提示音</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="sound-category">
+                        <h2>特种车辆辨别</h2>
+                        <div class="sound-list" role="list">
+                            <button class="sound-item" data-sound="police-siren" aria-label="警车警笛">
+                                <span class="sound-icon">🚔</span>
+                                <div class="sound-info">
+                                    <span class="sound-title">警车警笛</span>
+                                    <span class="sound-desc">高频循环警笛声</span>
+                                </div>
+                            </button>
+                            <button class="sound-item" data-sound="ambulance-siren" aria-label="救护车警笛">
+                                <span class="sound-icon">🚑</span>
+                                <div class="sound-info">
+                                    <span class="sound-title">救护车警笛</span>
+                                    <span class="sound-desc">高低交替警笛声</span>
+                                </div>
+                            </button>
+                            <button class="sound-item" data-sound="fire-siren" aria-label="消防车警笛">
+                                <span class="sound-icon">🚒</span>
+                                <div class="sound-info">
+                                    <span class="sound-title">消防车警笛</span>
+                                    <span class="sound-desc">低沉长鸣警笛声</span>
+                                </div>
+                            </button>
+                            <button class="sound-item" data-sound="fire-truck-horn" aria-label="消防车喇叭">
+                                <span class="sound-icon">📢</span>
+                                <div class="sound-info">
+                                    <span class="sound-title">消防车喇叭</span>
+                                    <span class="sound-desc">低频警示喇叭声</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="sound-category">
+                        <h2>交通工具声音</h2>
+                        <div class="sound-list" role="list">
+                            <button class="sound-item" data-sound="car-horn" aria-label="汽车喇叭">
+                                <span class="sound-icon">🚗</span>
+                                <div class="sound-info">
+                                    <span class="sound-title">汽车喇叭</span>
+                                    <span class="sound-desc">普通汽车鸣笛声</span>
+                                </div>
+                            </button>
+                            <button class="sound-item" data-sound="bus-horn" aria-label="公交车喇叭">
+                                <span class="sound-icon">🚌</span>
+                                <div class="sound-info">
+                                    <span class="sound-title">公交车喇叭</span>
+                                    <span class="sound-desc">低沉的公交提示声</span>
+                                </div>
+                            </button>
+                            <button class="sound-item" data-sound="bicycle-bell" aria-label="自行车铃铛">
+                                <span class="sound-icon">🚲</span>
+                                <div class="sound-info">
+                                    <span class="sound-title">自行车铃铛</span>
+                                    <span class="sound-desc">清脆的铃铛声</span>
+                                </div>
+                            </button>
+                            <button class="sound-item" data-sound="motorcycle-horn" aria-label="摩托车喇叭">
+                                <span class="sound-icon">🏍️</span>
+                                <div class="sound-info">
+                                    <span class="sound-title">摩托车喇叭</span>
+                                    <span class="sound-desc">尖锐的摩托笛声</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="home-module" class="page" role="region" aria-label="室内家电提示音模块">
+                <header class="page-header">
+                    <button class="back-btn" aria-label="返回上一页">←</button>
+                    <h1>室内家电提示音</h1>
+                </header>
+                <div class="module-content">
+                    <div class="sound-category">
+                        <h2>厨房电器</h2>
+                        <div class="sound-list" role="list">
+                            <button class="sound-item" data-sound="microwave" aria-label="微波炉完成声">
+                                <span class="sound-icon">📻</span>
+                                <div class="sound-info">
+                                    <span class="sound-title">微波炉完成声</span>
+                                    <span class="sound-desc">加热完成的提示音</span>
+                                </div>
+                            </button>
+                            <button class="sound-item" data-sound="kettle" aria-label="水开哨音">
+                                <span class="sound-icon">🍵</span>
+                                <div class="sound-info">
+                                    <span class="sound-title">水开哨音</span>
+                                    <span class="sound-desc">水沸腾的警告声</span>
+                                </div>
+                            </button>
+                            <button class="sound-item" data-sound="rice-cooker" aria-label="电饭煲完成">
+                                <span class="sound-icon">🍚</span>
+                                <div class="sound-info">
+                                    <span class="sound-title">电饭煲完成</span>
+                                    <span class="sound-desc">米饭煮熟的提示音</span>
+                                </div>
+                            </button>
+                            <button class="sound-item" data-sound="oven-buzzer" aria-label="烤箱提示音">
+                                <span class="sound-icon">🔥</span>
+                                <div class="sound-info">
+                                    <span class="sound-title">烤箱提示音</span>
+                                    <span class="sound-desc">烘烤完成的提示音</span>
+                                </div>
+                            </button>
+                            <button class="sound-item" data-sound="dishwasher" aria-label="洗碗机完成">
+                                <span class="sound-icon">🧺</span>
+                                <div class="sound-info">
+                                    <span class="sound-title">洗碗机完成</span>
+                                    <span class="sound-desc">洗碗程序结束提示</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="sound-category">
+                        <h2>安全警报</h2>
+                        <div class="sound-list" role="list">
+                            <button class="sound-item" data-sound="smoke-alarm" aria-label="烟雾探测器">
+                                <span class="sound-icon">🚨</span>
+                                <div class="sound-info">
+                                    <span class="sound-title">烟雾探测器</span>
+                                    <span class="sound-desc">火灾警报声</span>
+                                </div>
+                            </button>
+                            <button class="sound-item" data-sound="gas-alarm" aria-label="燃气泄漏报警">
+                                <span class="sound-icon">⛽</span>
+                                <div class="sound-info">
+                                    <span class="sound-title">燃气泄漏报警</span>
+                                    <span class="sound-desc">燃气泄漏警告声</span>
+                                </div>
+                            </button>
+                            <button class="sound-item" data-sound="door-bell" aria-label="门铃">
+                                <span class="sound-icon">🔔</span>
+                                <div class="sound-info">
+                                    <span class="sound-title">门铃</span>
+                                    <span class="sound-desc">访客门铃提示</span>
+                                </div>
+                            </button>
+                            <button class="sound-item" data-sound="door-knock" aria-label="敲门声">
+                                <span class="sound-icon">👆</span>
+                                <div class="sound-info">
+                                    <span class="sound-title">敲门声</span>
+                                    <span class="sound-desc">有人敲门的声音</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="sound-category">
+                        <h2>日常电器</h2>
+                        <div class="sound-list" role="list">
+                            <button class="sound-item" data-sound="washing-machine" aria-label="洗衣机完成">
+                                <span class="sound-icon">🧺</span>
+                                <div class="sound-info">
+                                    <span class="sound-title">洗衣机完成</span>
+                                    <span class="sound-desc">洗衣程序结束提示</span>
+                                </div>
+                            </button>
+                            <button class="sound-item" data-sound="refrigerator" aria-label="冰箱提示">
+                                <span class="sound-icon">❄️</span>
+                                <div class="sound-info">
+                                    <span class="sound-title">冰箱提示</span>
+                                    <span class="sound-desc">冰箱门未关提醒</span>
+                                </div>
+                            </button>
+                            <button class="sound-item" data-sound="air-conditioner" aria-label="空调提示">
+                                <span class="sound-icon">❄️</span>
+                                <div class="sound-info">
+                                    <span class="sound-title">空调提示</span>
+                                    <span class="sound-desc">空调开关机提示</span>
+                                </div>
+                            </button>
+                            <button class="sound-item" data-sound="telephone-ring" aria-label="电话铃声">
+                                <span class="sound-icon">📞</span>
+                                <div class="sound-info">
+                                    <span class="sound-title">电话铃声</span>
+                                    <span class="sound-desc">固定电话铃声</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="public-module" class="page" role="region" aria-label="公共场景声音模块">
+                <header class="page-header">
+                    <button class="back-btn" aria-label="返回上一页">←</button>
+                    <h1>公共场景声音</h1>
+                </header>
+                <div class="module-content">
+                    <div class="sound-category">
+                        <h2>交通枢纽</h2>
+                        <div class="sound-list" role="list">
+                            <button class="sound-item" data-sound="subway-beep" aria-label="地铁蜂鸣器">
+                                <span class="sound-icon">🚇</span>
+                                <div class="sound-info">
+                                    <span class="sound-title">地铁蜂鸣器</span>
+                                    <span class="sound-desc">开门、关门、禁止警告</span>
+                                </div>
+                            </button>
+                            <button class="sound-item" data-sound="subway-announce" aria-label="地铁播报">
+                                <span class="sound-icon">📢</span>
+                                <div class="sound-info">
+                                    <span class="sound-title">地铁播报</span>
+                                    <span class="sound-desc">到站提示广播声</span>
+                                </div>
+                            </button>
+                            <button class="sound-item" data-sound="bus-announce" aria-label="公交播报">
+                                <span class="sound-icon">🚌</span>
+                                <div class="sound-info">
+                                    <span class="sound-title">公交播报</span>
+                                    <span class="sound-desc">报站提示广播</span>
+                                </div>
+                            </button>
+                            <button class="sound-item" data-sound="train-arrival" aria-label="火车到站">
+                                <span class="sound-icon">🚂</span>
+                                <div class="sound-info">
+                                    <span class="sound-title">火车到站</span>
+                                    <span class="sound-desc">火车进站提示音</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="sound-category">
+                        <h2>人群环境</h2>
+                        <div class="sound-list" role="list">
+                            <button class="sound-item" data-sound="crowd-density" aria-label="人群密度判断">
+                                <span class="sound-icon">👥</span>
+                                <div class="sound-info">
+                                    <span class="sound-title">人群密度判断</span>
+                                    <span class="sound-desc">通过声音判断人流量</span>
+                                </div>
+                            </button>
+                            <button class="sound-item" data-sound="empty-hall" aria-label="空旷大厅">
+                                <span class="sound-icon">🏛️</span>
+                                <div class="sound-info">
+                                    <span class="sound-title">空旷大厅</span>
+                                    <span class="sound-desc">安静回声环境</span>
+                                </div>
+                            </button>
+                            <button class="sound-item" data-sound="busy-restaurant" aria-label="繁忙餐厅">
+                                <span class="sound-icon">🍽️</span>
+                                <div class="sound-info">
+                                    <span class="sound-title">繁忙餐厅</span>
+                                    <span class="sound-desc">嘈杂用餐环境</span>
+                                </div>
+                            </button>
+                            <button class="sound-item" data-sound="shopping-mall" aria-label="商场环境">
+                                <span class="sound-icon">🛍️</span>
+                                <div class="sound-info">
+                                    <span class="sound-title">商场环境</span>
+                                    <span class="sound-desc">购物场所背景音</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="sound-category">
+                        <h2>公共场所提示</h2>
+                        <div class="sound-list" role="list">
+                            <button class="sound-item" data-sound="elevator-ding" aria-label="电梯提示音">
+                                <span class="sound-icon">🛗</span>
+                                <div class="sound-info">
+                                    <span class="sound-title">电梯提示音</span>
+                                    <span class="sound-desc">电梯到达提示</span>
+                                </div>
+                            </button>
+                            <button class="sound-item" data-sound="escalator" aria-label="扶梯运行声">
+                                <span class="sound-icon">⬆️</span>
+                                <div class="sound-info">
+                                    <span class="sound-title">扶梯运行声</span>
+                                    <span class="sound-desc">自动扶梯声音</span>
+                                </div>
+                            </button>
+                            <button class="sound-item" data-sound="crosswalk-signal" aria-label="人行信号灯">
+                                <span class="sound-icon">🚦</span>
+                                <div class="sound-info">
+                                    <span class="sound-title">人行信号灯</span>
+                                    <span class="sound-desc">行人过街信号音</span>
+                                </div>
+                            </button>
+                            <button class="sound-item" data-sound="ticket-machine" aria-label="售票机">
+                                <span class="sound-icon">🎫</span>
+                                <div class="sound-info">
+                                    <span class="sound-title">售票机</span>
+                                    <span class="sound-desc">自动售票机提示</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="training-mode" class="page" role="region" aria-label="游戏化训练模式">
+                <header class="page-header">
+                    <button class="back-btn" aria-label="返回上一页">←</button>
+                    <h1>游戏化训练</h1>
+                </header>
+                <div class="module-content">
+                    <div class="training-options">
+                        <button class="training-card" data-training="listen-identify" aria-label="听音辨义训练">
+                            <span class="training-icon">🎧</span>
+                            <h3>听音辨义</h3>
+                            <p>播放声音，选择正确含义</p>
+                        </button>
+                        <button class="training-card" data-training="scene-mix" aria-label="场景混音训练">
+                            <span class="training-icon">🎛️</span>
+                            <h3>场景混音</h3>
+                            <p>从混合声音中识别关键声音</p>
+                        </button>
+                        <button class="training-card" data-training="danger-alert" aria-label="危险预警训练">
+                            <span class="training-icon">🚨</span>
+                            <h3>危险预警</h3>
+                            <p>快速反应警报类声音</p>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="training-session" class="page" role="region" aria-label="训练进行中">
+                <header class="page-header">
+                    <button class="back-btn" aria-label="退出训练">✕</button>
+                    <h1 id="training-title">听音辨义训练</h1>
+                </header>
+                <div class="training-content">
+                    <div id="training-instruction" class="training-instruction">
+                        <p>请听以下声音，选择正确含义</p>
+                    </div>
+                    <button id="play-sound-btn" class="play-sound-btn" aria-label="播放声音">
+                        <span class="play-icon">▶</span>
+                        <span>播放声音</span>
+                    </button>
+                    <div id="answer-options" class="answer-options" role="radiogroup" aria-label="答案选项">
+                    </div>
+                    <div id="training-feedback" class="training-feedback" aria-live="polite">
+                    </div>
+                    <div class="training-actions">
+                        <button id="stop-training-btn" class="stop-btn" aria-label="终止答题">
+                            ⏹ 终止答题
+                        </button>
+                        <button id="next-question-btn" class="action-btn" style="display: none;" aria-label="下一题">
+                            下一题
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="progress-page" class="page" role="region" aria-label="我的成长">
+                <header class="page-header">
+                    <button class="back-btn" aria-label="返回上一页">←</button>
+                    <h1>我的成长</h1>
+                </header>
+                <div class="progress-content">
+                    <div class="user-rank">
+                        <div class="rank-badge" aria-label="当前称号">🏆</div>
+                        <h2 id="user-title">黄金耳朵</h2>
+                        <p id="user-level">等级 5</p>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>辨别准确度</h3>
+                            <div class="stat-value" id="accuracy-stat">85%</div>
+                            <div class="stat-bar">
+                                <div class="stat-fill" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>预警反应速度</h3>
+                            <div class="stat-value" id="speed-stat">1.2秒</div>
+                            <div class="stat-bar">
+                                <div class="stat-fill" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>复杂环境得分</h3>
+                            <div class="stat-value" id="complexity-stat">78分</div>
+                            <div class="stat-bar">
+                                <div class="stat-fill" style="width: 78%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="module-progress">
+                        <h3>模块完成度</h3>
+                        <div class="progress-item">
+                            <span>交通声音解码</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 60%"></div>
+                            </div>
+                            <span>60%</span>
+                        </div>
+                        <div class="progress-item">
+                            <span>室内家电提示音</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 45%"></div>
+                            </div>
+                            <span>45%</span>
+                        </div>
+                        <div class="progress-item">
+                            <span>公共场景声音</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 30%"></div>
+                            </div>
+                            <span>30%</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="profile-page" class="page" role="region" aria-label="个人中心">
+                <header class="page-header">
+                    <button class="back-btn" aria-label="返回上一页">←</button>
+                    <h1>个人中心</h1>
+                </header>
+                <div class="profile-content">
+                    <div class="profile-header">
+                        <div class="profile-avatar" aria-label="用户头像">
+                            <span id="profile-avatar-icon">👤</span>
+                        </div>
+                        <div class="profile-info">
+                            <h2 id="profile-username">用户名</h2>
+                            <p id="profile-email">user@example.com</p>
+                            <span class="profile-badge" id="profile-badge">普通用户</span>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-stats">
+                        <div class="profile-stat-item">
+                            <span class="stat-number" id="profile-total-trainings">0</span>
+                            <span class="stat-label">训练次数</span>
+                        </div>
+                        <div class="profile-stat-item">
+                            <span class="stat-number" id="profile-total-time">0h</span>
+                            <span class="stat-label">学习时长</span>
+                        </div>
+                        <div class="profile-stat-item">
+                            <span class="stat-number" id="profile-current-streak">0</span>
+                            <span class="stat-label">连续天数</span>
+                        </div>
+                    </div>
+
+                    <div class="profile-menu">
+                        <button class="profile-menu-item" data-target="edit-profile" aria-label="编辑个人资料">
+                            <span class="menu-icon">✏️</span>
+                            <span class="menu-text">编辑个人资料</span>
+                            <span class="menu-arrow">›</span>
+                        </button>
+                        <button class="profile-menu-item" data-target="achievements" aria-label="我的成就">
+                            <span class="menu-icon">🏅</span>
+                            <span class="menu-text">我的成就</span>
+                            <span class="menu-arrow">›</span>
+                        </button>
+                        <button class="profile-menu-item" data-target="learning-history" aria-label="学习记录">
+                            <span class="menu-icon">📝</span>
+                            <span class="menu-text">学习记录</span>
+                            <span class="menu-arrow">›</span>
+                        </button>
+                        <button class="profile-menu-item" data-target="favorites" aria-label="我的收藏">
+                            <span class="menu-icon">⭐</span>
+                            <span class="menu-text">我的收藏</span>
+                            <span class="menu-arrow">›</span>
+                        </button>
+                        <button class="profile-menu-item" data-target="notifications" aria-label="消息通知">
+                            <span class="menu-icon">🔔</span>
+                            <span class="menu-text">消息通知</span>
+                            <span class="menu-arrow">›</span>
+                        </button>
+                        <button class="profile-menu-item" data-target="help-support" aria-label="帮助与支持">
+                            <span class="menu-icon">❓</span>
+                            <span class="menu-text">帮助与支持</span>
+                            <span class="menu-arrow">›</span>
+                        </button>
+                    </div>
+
+                    <div class="profile-actions">
+                        <button id="logout-profile-btn" class="action-btn danger" aria-label="退出登录">
+                            退出登录
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="settings-page" class="page" role="region" aria-label="设置中心">
+                <header class="page-header">
+                    <button class="back-btn" aria-label="返回上一页">←</button>
+                    <h1>设置中心</h1>
+                </header>
+                <div class="settings-content">
+                    <div class="setting-group">
+                        <h3>语速设置</h3>
+                        <div class="speed-controls" role="radiogroup" aria-label="语速选择">
+                            <button class="speed-btn" data-speed="0.5" aria-label="0.5倍速">0.5x</button>
+                            <button class="speed-btn active" data-speed="1" aria-label="1倍速">1x</button>
+                            <button class="speed-btn" data-speed="1.5" aria-label="1.5倍速">1.5x</button>
+                            <button class="speed-btn" data-speed="2" aria-label="2倍速">2x</button>
+                        </div>
+                    </div>
+                    <div class="setting-group">
+                        <h3>音量设置</h3>
+                        <input type="range" id="volume-slider" min="0" max="100" value="80" aria-label="音量调节">
+                    </div>
+                    <div class="setting-group">
+                        <h3>账号同步</h3>
+                        <button id="sync-btn" class="action-btn" aria-label="同步学习进度">
+                            同步学习进度
+                        </button>
+                    </div>
+                    <div class="setting-group">
+                        <h3>数据管理</h3>
+                        <button id="reset-progress-btn" class="action-btn danger" aria-label="重置学习进度">
+                            重置学习进度
+                        </button>
+                        <p class="setting-desc">清除所有学习记录和统计数据</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <div id="toast" class="toast" role="alert" aria-live="assertive"></div>
+        
+        <div id="confirm-modal" class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title" style="display: none;">
+            <div class="confirm-content">
+                <h2 id="confirm-title">确认操作</h2>
+                <p id="confirm-message">确定要执行此操作吗？</p>
+                <div class="confirm-buttons">
+                    <button id="confirm-cancel" class="confirm-btn cancel">取消</button>
+                    <button id="confirm-ok" class="confirm-btn ok">确定</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="sounds.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
